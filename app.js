@@ -1,4 +1,3 @@
-// app.js
 
 const generaciones = {
     1: { offset: 0, limit: 151 },
@@ -17,10 +16,8 @@ const pokemonContainer = document.getElementById('pokemon-container');
 const modal = document.getElementById('pokemon-modal');
 const headerSubtitle = document.getElementById('header-subtitle'); 
 
-// ⚡ SISTEMA DE CACHÉ
 const cacheRegiones = {};
 
-// Variables globales para filtros, audio y estado Shiny
 let listaPokemonActual = [];
 let totalPokemonRegion = 0;
 let regionActual = '';
@@ -28,7 +25,6 @@ let currentCryAudio = null;
 let currentPokemonData = null; 
 let isShinyView = false; 
 
-// 1. EVENTOS DEL MENÚ PRINCIPAL
 document.querySelectorAll('.region-card').forEach(card => {
     card.addEventListener('click', () => {
         const genId = card.getAttribute('data-generation');
@@ -37,7 +33,6 @@ document.querySelectorAll('.region-card').forEach(card => {
     });
 });
 
-// 2. OBTENER DATOS DE LA API (CON CACHÉ)
 async function cargarPokemon(genId, regionName) {
     regionsGrid.style.display = 'none';
     pokemonContainer.style.display = 'block';
@@ -45,7 +40,6 @@ async function cargarPokemon(genId, regionName) {
     headerSubtitle.innerText = `¡Bienvenido a la región ${regionName.toUpperCase()}!`;
     headerSubtitle.classList.add('region-welcome-text');
 
-    // ⚡ MAGIA DEL CACHÉ: Si ya visitamos esta región, la cargamos de la memoria al instante
     if (cacheRegiones[genId]) {
         pokemonContainer.innerHTML = `<h2 class="loading-text">Cargando ${regionName} desde la memoria local ⚡...</h2>`;
         setTimeout(() => {
@@ -54,11 +48,10 @@ async function cargarPokemon(genId, regionName) {
             regionActual = regionName;
             construirInterfazRegion(regionName);
             aplicarFiltros();
-        }, 200); // Pequeño retraso visual para la transición
+        }, 200);
         return;
     }
 
-    // Si no está en caché, descargamos desde internet
     pokemonContainer.innerHTML = `<h2 class="loading-text">Viajando a ${regionName}... Descargando datos de la API...</h2>`;
     
     const { offset, limit } = generaciones[genId];
@@ -87,7 +80,6 @@ async function cargarPokemon(genId, regionName) {
         );
         const detallesPokemon = await Promise.all(promesasDetalles);
 
-        // ⚡ GUARDAMOS EN EL CACHÉ PARA LA PRÓXIMA VEZ
         cacheRegiones[genId] = { datos: detallesPokemon, total: limit };
 
         listaPokemonActual = detallesPokemon;
@@ -103,7 +95,6 @@ async function cargarPokemon(genId, regionName) {
     }
 }
 
-// 3. CONSTRUIR INTERFAZ DE FILTROS
 function construirInterfazRegion(regionName) {
     pokemonContainer.innerHTML = `
         <div class="header-region">
@@ -142,7 +133,6 @@ function construirInterfazRegion(regionName) {
     `;
 }
 
-// 4. LÓGICA DE FILTRADO
 window.aplicarFiltros = function() {
     const textoBusqueda = document.getElementById('buscador').value.toLowerCase();
     const tipoSeleccionado = document.getElementById('filtro-tipo').value;
@@ -169,7 +159,6 @@ window.aplicarFiltros = function() {
     renderizarTarjetas(listaFiltrada);
 }
 
-// 5. DIBUJAR TARJETAS
 function renderizarTarjetas(lista) {
     const cuadricula = document.getElementById('cuadricula-pokemon');
     const estadisticas = document.getElementById('estadisticas-region');
@@ -211,7 +200,6 @@ window.volverInicio = function() {
     if (currentCryAudio) { currentCryAudio.pause(); currentCryAudio = null; }
 }
 
-// 6. LÓGICA DEL MODAL
 window.abrirModal = async function(id) {
     document.querySelector('.modal-content').scrollTop = 0;
     
@@ -235,7 +223,6 @@ window.abrirModal = async function(id) {
         const resEspecie = await fetch(pokemon.species.url);
         const especie = await resEspecie.json();
 
-        // 6.1 LLENAR ENCABEZADO
         document.getElementById('modal-main-img').src = pokemon.sprites.other['official-artwork'].front_default;
         document.getElementById('modal-main-img').alt = pokemon.name;
         document.getElementById('modal-poke-name').innerText = pokemon.name;
@@ -249,7 +236,6 @@ window.abrirModal = async function(id) {
             </div>
             <audio id="poke-cry-audio"></audio>` : '';
 
-        // 6.2 PESTAÑA 1: INFO
         const descripcionEs = especie.flavor_text_entries.find(entry => entry.language.name === 'es');
         const textoLimpio = descripcionEs ? descripcionEs.flavor_text.replace(/[\n\r\f]/g, ' ') : 'No hay descripción disponible en español.';
         
@@ -275,7 +261,6 @@ window.abrirModal = async function(id) {
               `).join('') + `</div>`;
         document.getElementById('tab-info').innerHTML = infoHtml;
 
-        // 6.3 PESTAÑA 2: COMBATE
         let combatHtml = `<h3 class="section-title">Habilidades</h3><div class="abilities-list">`;
         combatHtml += pokemon.abilities.map(a => 
             `<span class="ability-badge ${a.is_hidden ? 'hidden' : ''}" ${a.is_hidden ? 'title="Habilidad Oculta"' : ''}>${a.ability.name.replace('-', ' ')} ${a.is_hidden ? '👁️' : ''}</span>`
@@ -300,7 +285,6 @@ window.abrirModal = async function(id) {
                        <div class="combat-column"><h4>Resistencias</h4><div class="type-badges-list">${resHtml || '<span class="type-badge normal">Ninguna</span>'}</div></div></div>`;
         document.getElementById('tab-combat').innerHTML = combatHtml;
 
-        // 6.4 PESTAÑA 3: STATS
         const statsMap = {
             'hp': { name: 'HP', class: 'bar-hp' }, 'attack': { name: 'Ataque', class: 'bar-atk' },
             'defense': { name: 'Defensa', class: 'bar-def' }, 'special-attack': { name: 'Sp. Atk', class: 'bar-spatk' },
@@ -316,10 +300,8 @@ window.abrirModal = async function(id) {
         document.getElementById('tab-stats').innerHTML = statsHtml;
         setTimeout(animarBarrasStats, 100);
 
-        // 6.5 PESTAÑA 4: MOVIMIENTOS (NUEVO)
         let movimientos = [];
         pokemon.moves.forEach(m => {
-            // Buscamos si aprende el ataque por subir de nivel
             const levelUpDetail = m.version_group_details.find(d => d.move_learn_method.name === 'level-up');
             if (levelUpDetail) {
                 movimientos.push({
@@ -329,10 +311,8 @@ window.abrirModal = async function(id) {
             }
         });
 
-        // Ordenamos los movimientos del nivel 1 hacia arriba
         movimientos.sort((a, b) => a.level - b.level);
         
-        // Tomamos solo los primeros 16 movimientos para no saturar la pantalla
         const topMovimientos = movimientos.slice(0, 16);
 
         let movesHtml = `<h3 class="section-title">Movimientos por Nivel</h3>`;
@@ -354,7 +334,6 @@ window.abrirModal = async function(id) {
     }
 }
 
-// 7. LÓGICA DE TABS
 window.switchTab = function(evt, tabId) {
     document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
     document.querySelectorAll('.tab-btn').forEach(tb => tb.classList.remove('active'));
@@ -366,7 +345,6 @@ window.switchTab = function(evt, tabId) {
     if (tabId === 'tab-stats') reiniciarAnimacionBarras();
 }
 
-// 8. ANIMACIÓN BARRAS STATS
 function animarBarrasStats() {
     document.querySelectorAll('#tab-stats .stat-bar-fill').forEach(fill => fill.style.width = fill.getAttribute('data-percentage'));
 }
@@ -375,7 +353,6 @@ function reiniciarAnimacionBarras() {
     setTimeout(animarBarrasStats, 50);
 }
 
-// 9. LÓGICA SHINY
 window.toggleShiny = function() {
     if (!currentPokemonData) return;
     const imgElement = document.getElementById('modal-main-img');
@@ -393,7 +370,6 @@ window.toggleShiny = function() {
     setTimeout(() => imgElement.style.animation = '', 300);
 }
 
-// 10. AUDIO MODAL
 window.reproducirGrito = function(url) {
     const audio = document.getElementById('poke-cry-audio');
     const playBtn = document.getElementById('play-cry-btn');
