@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokédex Regional Completa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Explorador de Regiones Pokémon</h1>
+        <p id="header-subtitle">Selecciona una región para comenzar tu aventura</p>
+    </header>
+
+    <main id="app-container">
+        <section id="regions-grid" class="grid-container">
+            <button class="region-card" data-generation="1">
+                <div class="panels-container">
+                    <div class="panel bg-grass"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png" alt="Bulbasaur"></div>
+                    <div class="panel bg-fire"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/4.png" alt="Charmander"></div>
+                    <div class="panel bg-water"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/7.png" alt="Squirtle"></div>
+                    <div class="panel bg-electric"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt="Pikachu"></div>
+                </div>
+                <span>KANTO</span>
+            </button>
+            <button class="region-card" data-generation="2">
+                <div class="panels-container">
+                    <div class="panel bg-grass"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/152.png" alt="Chikorita"></div>
+                    <div class="panel bg-fire"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/155.png" alt="Cyndaquil"></div>
+                    <div class="panel bg-water"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/158.png" alt="Totodile"></div>
+                </div>
+                <span>JOHTO</span>
+            </button>
+            <button class="region-card" data-generation="3">
+                <div class="panels-container">
+                    <div class="panel bg-grass"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/252.png" alt="Treecko"></div>
+                    <div class="panel bg-fire"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/255.png" alt="Torchic"></div>
+                    <div class="panel bg-water"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/258.png" alt="Mudkip"></div>
+                </div>
+                <span>HOENN</span>
+            </button>
+            <button class="region-card" data-generation="4">
+                <div class="panels-container">
+                    <div class="panel bg-grass"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/387.png" alt="Turtwig"></div>
+                    <div class="panel bg-fire"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/390.png" alt="Chimchar"></div>
+                    <div class="panel bg-water"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/393.png" alt="Piplup"></div>
+                </div>
+                <span>SINNOH</span>
+            </button>
+            <button class="region-card" data-generation="5">
+                <div class="panels-container">
+                    <div class="panel bg-grass"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/495.png" alt="Snivy"></div>
+                    <div class="panel bg-fire"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/498.png" alt="Tepig"></div>
+                    <div class="panel bg-water"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/501.png" alt="Oshawott"></div>
+                </div>
+                <span>TESELIA</span>
+            </button>
+            <button class="region-card" data-generation="6">
+                <div class="panels-container">
+                    <div class="panel bg-grass"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/650.png" alt="Chespin"></div>
+                    <div class="panel bg-fire"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/653.png" alt="Fennekin"></div>
+                    <div class="panel bg-water"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/656.png" alt="Froakie"></div>
+                </div>
+                <span>KALOS</span>
+            </button>
+            <button class="region-card" data-generation="7">
+                <div class="panels-container">
+                    <div class="panel bg-grass"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/722.png" alt="Rowlet"></div>
+                    <div class="panel bg-fire"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/725.png" alt="Litten"></div>
+                    <div class="panel bg-water"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/728.png" alt="Popplio"></div>
+                </div>
+                <span>ALOLA</span>
+            </button>
+            <button class="region-card" data-generation="8">
+                <div class="panels-container">
+                    <div class="panel bg-grass"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/810.png" alt="Grookey"></div>
+                    <div class="panel bg-fire"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/813.png" alt="Scorbunny"></div>
+                    <div class="panel bg-water"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/816.png" alt="Sobble"></div>
+                </div>
+                <span>GALAR</span>
+            </button>
+            <button class="region-card" data-generation="9">
+                <div class="panels-container">
+                    <div class="panel bg-grass"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/906.png" alt="Sprigatito"></div>
+                    <div class="panel bg-fire"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/909.png" alt="Fuecoco"></div>
+                    <div class="panel bg-water"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/912.png" alt="Quaxly"></div>
+                </div>
+                <span>PALDEA</span>
+            </button>
+        </section>
+        
+        <section id="pokemon-container" style="display: none;"></section>
+    </main>
+
+    <div id="pokemon-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" onclick="cerrarModal()">&times;</span>
+            
+            <div class="modal-header-fixed">
+                <div class="main-img-container">
+                    <img id="modal-main-img" src="" alt="" class="modal-img">
+                    <button id="shiny-btn" class="shiny-toggle-btn" onclick="toggleShiny()" title="Ver versión Shiny">✨</button>
+                </div>
+                <h2 id="modal-poke-name" class="modal-title">Nombre</h2>
+                <p id="modal-poke-physique" class="poke-physique-text">Altura | Peso</p>
+                <div id="modal-cry-container"></div>
+            </div>
+
+            <div class="tabs-container">
+                <button class="tab-btn active" onclick="switchTab(event, 'tab-info')">Info</button>
+                <button class="tab-btn" onclick="switchTab(event, 'tab-combat')">Combate</button>
+                <button class="tab-btn" onclick="switchTab(event, 'tab-stats')">Stats</button>
+                <button class="tab-btn" onclick="switchTab(event, 'tab-moves')">Movimientos</button>
+            </div>
+
+            <div id="modal-body-content" class="modal-tabs-body">
+                <div id="tab-info" class="tab-content active">
+                    <p id="pokemon-description" class="pokemon-lore-text"></p>
+                    <h3 class="section-title">Cadena Evolutiva</h3>
+                    <div id="evolution-chain-container"></div>
+                </div>
+
+                <div id="tab-combat" class="tab-content">
+                    <h3 class="section-title">Habilidades</h3>
+                    <div id="abilities-container" class="abilities-list"></div>
+                    <div class="combat-stats-grid">
+                        <div class="combat-column"><h4>Debilidades</h4><div id="weaknesses-container" class="type-badges-list"></div></div>
+                        <div class="combat-column"><h4>Resistencias</h4><div id="resistances-container" class="type-badges-list"></div></div>
+                    </div>
+                </div>
+
+                <div id="tab-stats" class="tab-content">
+                    <h3 class="section-title">Estadísticas Base</h3>
+                    <div id="stats-bars-container" class="stats-bars-wrapper"></div>
+                </div>
+
+                <div id="tab-moves" class="tab-content">
+                    </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <p>Desarrollado por Nicolas | Datos proporcionados por <a href="https://pokeapi.co/" target="_blank">PokeAPI</a></p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
