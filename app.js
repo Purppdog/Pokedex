@@ -98,7 +98,7 @@ async function cargarPokemon(genId, regionName) {
 function construirInterfazRegion(regionName) {
     pokemonContainer.innerHTML = `
         <div class="header-region">
-            <button class="btn-back" onclick="volverInicio()">⬅ Volver a Regiones</button>
+            <button class="btn-back" onclick="volverInicio()">Volver a Regiones</button>
             <h2>Pokédex de ${regionName.toUpperCase()}</h2>
         </div>
         

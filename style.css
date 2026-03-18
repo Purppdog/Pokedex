@@ -1,4 +1,3 @@
-/* --- 1. CONFIGURACIÓN BASE (IMPORTANTE) --- */
 * {
     box-sizing: border-box; /* Evita que el padding rompa el ancho */
     margin: 0;
@@ -19,12 +18,10 @@ body {
     min-height: 100vh;
 }
 
-/* Transiciones globales para elementos interactivos */
 a, button, input, select, .poke-card, .region-card, .panel img, .tab-btn {
     transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
-/* --- 2. HEADER --- */
 header { margin: 20px 0 40px 0; }
 header h1 { font-size: 1.6rem; font-weight: 800; color: #1a1a1a; letter-spacing: -1px; margin-bottom: 5px; }
 #header-subtitle { color: #666; font-size: 0.85rem; padding: 0 10px; }
@@ -43,7 +40,6 @@ header h1 { font-size: 1.6rem; font-weight: 800; color: #1a1a1a; letter-spacing:
     to { opacity: 1; transform: translateY(0); }
 }
 
-/* --- 3. MENÚ DE REGIONES INTERACTIVO (CORREGIDO Y ANIMADO) --- */
 .grid-container { 
     display: grid; 
     grid-template-columns: 1fr; 
@@ -56,11 +52,9 @@ header h1 { font-size: 1.6rem; font-weight: 800; color: #1a1a1a; letter-spacing:
     background-color: white; border: none; border-radius: 16px; height: 180px;
     box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: flex; flex-direction: column; 
     overflow: hidden; cursor: pointer; position: relative;
-    /* Transición específica para el levantamiento */
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* Animación de levantamiento de la tarjeta de región */
 .region-card:hover {
     transform: translateY(-8px) scale(1.02);
     box-shadow: 0 15px 30px rgba(0,0,0,0.15);
@@ -69,36 +63,26 @@ header h1 { font-size: 1.6rem; font-weight: 800; color: #1a1a1a; letter-spacing:
 .panels-container { display: flex; flex: 1; position: relative; }
 .panel { flex: 1; display: flex; align-items: flex-end; justify-content: center; position: relative; }
 
-/* Imagen Pokémon inicial base */
 .panel img { 
     width: 100%; max-width: 70px; 
     filter: drop-shadow(2px 4px 4px rgba(0,0,0,0.2));
-    /* Transición con rebote para el salto */
     transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     z-index: 1;
 }
 
-/* --- EFECTO DE SALTO SECUENCIAL DE LOS INICIALES AL PASAR EL CURSOR (HOVER) --- */
-/* Cuando pasamos el mouse por la TARJETA (.region-card), animamos las IMÁGENES (.panel img) */
 
-/* El salto base */
 .region-card:hover .panel img {
     transform: translateY(-20px) scale(1.1);
     filter: drop-shadow(2px 10px 8px rgba(0,0,0,0.3));
     z-index: 2;
 }
 
-/* Retrasos secuenciales (nth-child) para que salten uno tras otro */
-/* Pokémon 1 (Planta) - Salta inmediato */
 .region-card .panel:nth-child(1) img { transition-delay: 0s; }
 
-/* Pokémon 2 (Fuego) - Salta un poco después */
 .region-card .panel:nth-child(2) img { transition-delay: 0.08s; }
 
-/* Pokémon 3 (Agua) - Salta al final */
 .region-card .panel:nth-child(3) img { transition-delay: 0.16s; }
 
-/* Pokémon 4 (Pikachu en Kanto) - Por si acaso */
 .region-card .panel:nth-child(4) img { transition-delay: 0.24s; }
 
 
@@ -108,14 +92,12 @@ header h1 { font-size: 1.6rem; font-weight: 800; color: #1a1a1a; letter-spacing:
     border-top: 1px solid #f0f0f0; position: relative; z-index: 3;
 }
 
-/* --- 4. LISTA DE POKÉMON Y FILTROS INTERACTIVOS --- */
 .header-region { 
     display: flex; justify-content: space-between; align-items: center; 
     max-width: 1200px; margin: 0 auto 25px auto; padding: 0 10px;
 }
 .header-region h2 { font-size: 1.1rem; font-weight: 800; color: #333; }
 
-/* Animación Botón Volver */
 .btn-back { 
     background-color: #ff4747; color: white; border: none; 
     padding: 8px 16px; font-weight: 600; border-radius: 8px; 
@@ -124,10 +106,10 @@ header h1 { font-size: 1.6rem; font-weight: 800; color: #1a1a1a; letter-spacing:
 }
 .btn-back:hover {
     background-color: #d63030;
-    transform: translateX(-3px); /* Pequeño movimiento a la izquierda indicando "atrás" */
+    transform: translateX(-3px); 
     box-shadow: 0 4px 8px rgba(214, 48, 48, 0.3);
 }
-.btn-back:active { transform: translateX(-1px) scale(0.97); } /* Efecto de clic */
+.btn-back:active { transform: translateX(-1px) scale(0.97); } 
 
 .filtros-container { display: flex; flex-direction: column; gap: 10px; margin-bottom: 30px; padding: 0 10px; }
 #buscador, #filtro-tipo, #filtro-tamano { 
@@ -141,7 +123,6 @@ header h1 { font-size: 1.6rem; font-weight: 800; color: #1a1a1a; letter-spacing:
 
 .pokemon-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 50px; }
 
-/* Animación Tarjeta de Pokémon */
 .poke-card { 
     background-color: white; border-radius: 15px; padding: 20px 10px; 
     box-shadow: 0 4px 10px rgba(0,0,0,0.04); position: relative; cursor: pointer;
@@ -153,7 +134,6 @@ header h1 { font-size: 1.6rem; font-weight: 800; color: #1a1a1a; letter-spacing:
     border-color: #ffcb05; /* Borde amarillo al seleccionar */
 }
 
-/* Efecto en la imagen del Pokémon dentro de la tarjeta al hacer hover */
 .poke-card:hover img {
     animation: pokePulso 0.5s ease;
 }
@@ -168,7 +148,6 @@ header h1 { font-size: 1.6rem; font-weight: 800; color: #1a1a1a; letter-spacing:
 .poke-card img { width: 90px; height: 90px; object-fit: contain; }
 .poke-name { font-size: 0.95rem; font-weight: 800; text-transform: capitalize; margin: 10px 0 8px 0; color: #1a1a1a; }
 
-/* --- DISEÑO DE TIPOS ESTILO PÍLDORA (CORREGIDO) --- */
 .poke-types, .type-badges-list { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
 .type-badge { 
     padding: 6px 16px; border-radius: 30px; font-size: 0.75rem; 
@@ -177,7 +156,6 @@ header h1 { font-size: 1.6rem; font-weight: 800; color: #1a1a1a; letter-spacing:
     display: inline-block; border: none;
 }
 
-/* --- 5. VENTANA MODAL INTERACTIVA --- */
 .modal { 
     position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
     background-color: rgba(0, 0, 0, 0.8); backdrop-filter: blur(4px); 
@@ -201,7 +179,6 @@ header h1 { font-size: 1.6rem; font-weight: 800; color: #1a1a1a; letter-spacing:
 .main-img-container { position: relative; display: inline-block; margin-top: 10px; }
 .modal-img { width: 130px; height: 130px; object-fit: contain; }
 
-/* Botón Shiny Interactividad */
 .shiny-toggle-btn { 
     position: absolute; bottom: 5px; right: 0; background: white; border: 2px solid #ffcb05; 
     border-radius: 50%; width: 38px; height: 38px; font-size: 1.1rem; cursor: pointer; 
@@ -213,7 +190,6 @@ header h1 { font-size: 1.6rem; font-weight: 800; color: #1a1a1a; letter-spacing:
 .modal-title { font-size: 1.7rem; text-transform: capitalize; margin: 5px 0; font-weight: 800; }
 .poke-physique-text { font-size: 0.85rem; color: #888; font-weight: 600; margin-bottom: 20px; }
 
-/* Tabs Interactividad */
 .tabs-container { display: flex; gap: 5px; border-bottom: 2px solid #f0f0f0; margin-bottom: 20px; overflow-x: auto; padding-bottom: 5px; }
 .tab-btn { 
     background: none; border: none; padding: 10px 14px; font-family: 'Poppins'; 
@@ -227,7 +203,6 @@ header h1 { font-size: 1.6rem; font-weight: 800; color: #1a1a1a; letter-spacing:
 .tab-content { display: none; }
 .tab-content.active { display: block; animation: aparecerNormal 0.3s ease; }
 
-/* Info & Evolución */
 .pokemon-lore-text { font-size: 0.85rem; color: #555; line-height: 1.5; padding: 15px; background: #f9f9f9; border-radius: 12px; border-left: 4px solid #3b4cca; margin-bottom: 20px; text-align: center; font-style: italic; }
 .evolution-chain { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; }
 .evo-step { display: flex; flex-direction: column; align-items: center; width: 85px; cursor: pointer; }
@@ -235,18 +210,15 @@ header h1 { font-size: 1.6rem; font-weight: 800; color: #1a1a1a; letter-spacing:
 .evo-step:hover img { transform: scale(1.1) translateY(-5px); }
 .evo-arrow { font-size: 1rem; color: #ddd; font-weight: bold; }
 
-/* Stats Bars */
 .stat-row { display: grid; grid-template-columns: 80px 35px 1fr; align-items: center; gap: 10px; margin-bottom: 10px; }
 .stat-name { font-size: 0.7rem; font-weight: 800; color: #777; text-transform: uppercase; text-align: left; }
 .stat-value { font-size: 0.85rem; font-weight: 800; text-align: right; }
 .stat-bar-bg { background-color: #eee; height: 8px; border-radius: 10px; overflow: hidden; }
-/* La animación de llenado se activa desde JS al abrir la pestaña, pero definimos la transición aquí */
 .stat-bar-fill { height: 100%; width: 0; transition: width 1s cubic-bezier(0.2, 0.8, 0.2, 1); }
 
 .combat-column { background-color: #f9f9f9; padding: 15px; border-radius: 15px; margin-bottom: 10px; }
 .combat-column h4 { font-size: 0.8rem; margin-bottom: 12px; color: #666; text-transform: uppercase; letter-spacing: 1px; }
 
-/* Movimientos */
 .moves-list { display: grid; grid-template-columns: 1fr; gap: 10px; list-style: none; }
 .move-item { 
     background: #f9f9f9; padding: 10px 15px; border-radius: 10px; 
@@ -256,10 +228,8 @@ header h1 { font-size: 1.6rem; font-weight: 800; color: #1a1a1a; letter-spacing:
 .move-item:hover { border-color: #3b4cca; transform: translateX(3px); }
 .move-level { font-weight: 800; color: #3b4cca; }
 
-/* --- 6. FOOTER --- */
 .site-footer { margin-top: 80px; padding: 30px 10px; border-top: 1px solid #ddd; font-size: 0.85rem; color: #888; background-color: rgba(255, 255, 255, 0.5); }
 
-/* --- 7. DISEÑO PARA PC (DESKTOP) BREAKPOINT --- */
 @media (min-width: 768px) {
     body { padding: 20px; }
     header h1 { font-size: 2.5rem; }
@@ -284,7 +254,6 @@ header h1 { font-size: 1.6rem; font-weight: 800; color: #1a1a1a; letter-spacing:
     .moves-list { grid-template-columns: 1fr 1fr; }
 }
 
-/* --- 8. COLORES OFICIALES --- */
 .grass { background-color: #78C850; } .fire { background-color: #F08030; }
 .water { background-color: #6890F0; } .electric { background-color: #F8D030; }
 .poison { background-color: #A040A0; } .flying { background-color: #A890F0; }
